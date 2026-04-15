@@ -1,0 +1,32 @@
+<p>Countries (Angular 21 Signal Version)</p>
+ 
+<table class="table table-bordered table-striped table-hover">
+  <thead class="table-dark">
+    <tr>
+      <th>SNO</th>
+      <th>Name</th>
+      <th>Capital</th>
+      <th>Region</th>
+      <th>Population</th>
+      <th>Flag</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (x of result(); track x.name.common; let i = $index) {
+      <tr>
+        <td>{{ i + 1 }}</td>
+        <td>{{ x.name.common }}</td>
+        <td>{{ x.capital?.[0] ?? 'N/A' }}</td>
+        <td>{{ x.region }}</td>
+        <td>{{ x.population | number }}</td>
+        <td>
+          <img [src]="x.flags.png" [alt]="x.name.common" width="80">
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="6">Loading country data...</td>
+      </tr>
+    }
+  </tbody>
+</table>
